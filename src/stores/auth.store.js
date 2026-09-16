@@ -80,7 +80,7 @@ export const useAuthStore = defineStore("auth", {
       const token = this.token;
       if (revoke && token) {
         try {
-          await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/auth/logout`, {
+          await fetch(`${import.meta.env.VITE_API_URL || "/api"}/auth/logout`, {
             method: "POST", headers: { Authorization: `Bearer ${token}` }, keepalive: true,
           });
         } catch { /* Local logout still completes when the network is unavailable. */ }
